@@ -58,6 +58,10 @@
       "title": "Transações ACID",
       "description": "Atomicidade, consistência, isolamento e durabilidade numa transferência entre contas, níveis de isolamento do Postgres e até onde a garantia vale em cada banco"
     },
+    "connection-pool": {
+      "title": "Connection Pool",
+      "description": "Reuso de conexões com o banco, dimensionamento, leak, timeouts, PgBouncer e as armadilhas de pool com réplicas e serverless"
+    },
     "sli-slo-sla": {
       "title": "SLI, SLO e SLA",
       "description": "Indicador, meta e contrato de nível de serviço, error budget e as pegadinhas clássicas de entrevista sobre confiabilidade"
