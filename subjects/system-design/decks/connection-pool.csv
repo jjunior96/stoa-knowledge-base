@@ -1,0 +1,16 @@
+pergunta;resposta
+O que é um connection pool?;Um conjunto de conexões abertas e reaproveitadas entre requisições. A aplicação pega uma conexão emprestada, usa e devolve, em vez de abrir e fechar a cada consulta.
+Por que abrir uma conexão nova com o banco por requisição é caro?;Cada conexão paga handshake TCP, TLS e autenticação, e no Postgres ainda cria um processo no servidor. Esse custo pode ser maior que o da própria consulta.
+O que acontece quando todas as conexões do pool estão em uso?;A requisição espera na fila do pool até alguma conexão ser devolvida. Se o tempo de espera passa do acquire timeout, ela falha com erro.
+Qual a diferença entre o tamanho mínimo e o máximo do pool?;O mínimo é quantas conexões ficam abertas mesmo ociosas, prontas para uso. O máximo é o teto, e acima dele as requisições esperam em vez de abrir mais conexões.
+O que é connection leak?;Uma conexão emprestada que nunca volta ao pool, normalmente porque um erro pulou o release. Com o tempo o pool esvazia e tudo trava esperando conexão.
+Como evitar connection leak no código?;Devolver a conexão num finally ou usar o helper do driver que faz o release sozinho. Todo caminho de erro precisa liberar a conexão.
+Por que segurar uma conexão durante uma chamada HTTP externa é um problema?;A conexão fica presa sem fazer nada no banco enquanto a API responde. Com poucas chamadas lentas o pool inteiro fica ocupado esperando terceiros.
+Para que serve o idle timeout do pool?;Fecha conexões ociosas há muito tempo e libera recursos no banco. Também evita reaproveitar uma conexão que um firewall ou load balancer já derrubou em silêncio.
+Por que validar a conexão antes de entregá-la?;Uma conexão pode ter morrido enquanto estava parada no pool, por restart do banco ou timeout de rede. Validar ou testar evita que a requisição receba um socket morto.
+O que é o PgBouncer e quando ele entra?;Um pool externo que fica entre as aplicações e o Postgres, multiplexando muitas conexões de cliente em poucas conexões reais. Entra quando há muitas instâncias ou serverless e o banco não aguenta tantas conexões.
+Pool maior sempre significa mais throughput?;Não. Acima do número de núcleos e discos que o banco consegue usar, mais conexões só aumentam disputa por CPU, lock e memória, e a latência piora.
+Escalar a aplicação para 50 réplicas com pool de 20 cada pode quebrar o banco?;Pode. São até 1000 conexões, muito acima do max_connections típico, então o limite precisa ser dividido entre as réplicas ou centralizado num pooler.
+Por que funções serverless costumam esgotar as conexões do banco?;Cada instância tem seu próprio pool, e a plataforma pode subir centenas de instâncias num pico. Por isso serverless usa pooler externo ou proxy de conexão.
+Qual o risco do transaction pooling do PgBouncer?;A conexão real muda entre transações, então estado de sessão como prepared statement, SET e advisory lock não sobrevive. Código que depende de sessão quebra de forma intermitente.
+Latência alta com CPU do banco baixa, qual a suspeita sobre o pool?;As requisições estão esperando na fila do pool, não no banco. A métrica que confirma é o tempo de espera para obter conexão, e a causa costuma ser leak ou conexão presa em I/O lento.

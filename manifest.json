@@ -39,7 +39,7 @@
     "system-design": {
       "title": "System Design",
       "description": "Distributed systems, trade-offs and the vocabulary interviews assume you already have",
-      "deckCount": 15
+      "deckCount": 16
     },
     "ux-ui-design": {
       "title": "Design UX/UI",
@@ -144,6 +144,13 @@
       "description": "Latência versus throughput, consistência, cache, replicação, fila e as escolhas do dia a dia que entrevistas cobram justificar",
       "subject": "system-design",
       "slug": "common-tradeoffs",
+      "cardCount": 15
+    },
+    "subjects/system-design/decks/connection-pool.csv": {
+      "title": "Connection Pool",
+      "description": "Reuso de conexões com o banco, dimensionamento, leak, timeouts, PgBouncer e as armadilhas de pool com réplicas e serverless",
+      "subject": "system-design",
+      "slug": "connection-pool",
       "cardCount": 15
     },
     "subjects/system-design/decks/event-loop-e-ssr.csv": {
