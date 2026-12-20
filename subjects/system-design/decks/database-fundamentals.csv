@@ -1,0 +1,16 @@
+pergunta;resposta
+Que problemas um banco de dados resolve que um arquivo comum não resolve?;Escritas simultâneas, leituras no meio de uma escrita, falhas no meio da gravação, busca em grande volume e dados inválidos. Com um arquivo, a aplicação teria que tratar tudo isso sozinha.
+Qual a diferença entre atomicidade e isolamento?;Atomicidade trata de falha: ou tudo é gravado, ou nada. Isolamento trata de concorrência: transações simultâneas não se atrapalham.
+O que é uma race condition em escritas?;O resultado depende da ordem em que operações simultâneas executam. Sem controle de concorrência, uma escrita pode sobrescrever a outra.
+O que é dirty read?;Ler um dado que outra transação gravou mas ainda não confirmou. Se ela sofrer rollback, você usou um valor que nunca existiu oficialmente.
+O que é MVCC?;Controle de concorrência que guarda várias versões da mesma linha. Cada leitura enxerga um snapshot confirmado, sem precisar esperar a escrita em andamento.
+O que é o Write-Ahead Log (WAL)?;Um log em disco onde a mudança é registrada antes de chegar aos arquivos de dados. Depois de uma queda, o banco usa esse log para voltar a um estado consistente.
+O que é um índice?;Uma estrutura auxiliar que localiza registros sem varrer a tabela inteira. Numa B-Tree, a busca cai de O(N) para O(log N).
+Qual constraint usar para impedir dois usuários com o mesmo e-mail?;UNIQUE. Ela vale até para dois cadastros simultâneos, caso em que uma checagem feita só na aplicação pode falhar.
+O que a FOREIGN KEY impede?;Que uma linha aponte para um registro inexistente, como um pedido de um cliente que não está na tabela.
+A busca por e-mail ficou lenta conforme a tabela cresceu, qual a primeira suspeita?;Falta de índice na coluna, o que força um full scan a cada busca. O EXPLAIN mostra se o banco está varrendo a tabela.
+O processo morre enquanto sobrescreve um arquivo JSON, o que pode acontecer?;O arquivo pode ficar pela metade e ilegível. Num banco, a transação não confirmada é descartada na recuperação.
+Duas escritas ao mesmo tempo no mesmo dado: é problema de atomicidade?;Não, é de isolamento. A pegadinha é que "atômico" em programação concorrente significa indivisível para outras threads, mas no ACID significa tudo ou nada diante de falha.
+Por que não criar índice em todas as colunas?;Cada índice ocupa espaço e precisa ser atualizado a cada escrita. Você acelera a leitura e paga com INSERT, UPDATE e DELETE mais lentos.
+Índice hash busca em O(1), então por que B-Tree é o padrão?;A B-Tree mantém as chaves ordenadas e atende igualdade, intervalo e ordenação. O hash só serve para igualdade.
+Se a aplicação já valida os dados, por que usar constraints?;A validação da aplicação só cobre quem passa por ela. Scripts, migrações e outros serviços também escrevem, e a constraint barra o dado inválido em qualquer caminho.
