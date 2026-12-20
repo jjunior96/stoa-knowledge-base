@@ -4,7 +4,7 @@
 
 Distributed systems, trade-offs and the vocabulary interviews assume you already have
 
-16 decks · **[Browse this subject in Stoa →](https://stoaflow.com.br/catalog?subject=system-design)** · [All subjects](../../README.md)
+17 decks · **[Browse this subject in Stoa →](https://stoaflow.com.br/catalog?subject=system-design)** · [All subjects](../../README.md)
 
 | Deck | Cards | |
 | --- | ---: | --- |
@@ -14,6 +14,7 @@ Distributed systems, trade-offs and the vocabulary interviews assume you already
 | **Connection Pool**<br/>Reuso de conexões com o banco, dimensionamento, leak, timeouts, PgBouncer e as armadilhas de pool com réplicas e serverless | 15 | <a href="https://stoaflow.com.br/import?path=subjects/system-design/decks/connection-pool.csv"><img src="../../.github/assets/add-to-stoa.svg" alt="Add to Stoa" height="28" /></a> |
 | **Encurtador de URLs**<br/>Estimativa, geração de código curto sem colisão, cache de dado imutável, 301 vs 302, hot keys e distribuição global em um encurtador de URLs | 15 | <a href="https://stoaflow.com.br/import?path=subjects/system-design/decks/url-shortener.csv"><img src="../../.github/assets/add-to-stoa.svg" alt="Add to Stoa" height="28" /></a> |
 | **Event Loop e SSR**<br/>Thread única, I/O-bound versus CPU-bound e o bloqueio que derruba um servidor Node | 15 | <a href="https://stoaflow.com.br/import?path=subjects/system-design/decks/event-loop-e-ssr.csv"><img src="../../.github/assets/add-to-stoa.svg" alt="Add to Stoa" height="28" /></a> |
+| **Fundamentos de Banco de Dados**<br/>O que um banco resolve que um arquivo não resolve: concorrência, falhas, índices e constraints | 15 | <a href="https://stoaflow.com.br/import?path=subjects/system-design/decks/database-fundamentals.csv"><img src="../../.github/assets/add-to-stoa.svg" alt="Add to Stoa" height="28" /></a> |
 | **Idempotência**<br/>Por que retentativa segura é um requisito de projeto, não um detalhe de implementação | 12 | <a href="https://stoaflow.com.br/import?path=subjects/system-design/decks/idempotencia.csv"><img src="../../.github/assets/add-to-stoa.svg" alt="Add to Stoa" height="28" /></a> |
 | **Localidade e Hierarquia de Memória**<br/>Localidade temporal e espacial, cache lines e por que toda decisão arquitetural é sobre a distância do dado | 15 | <a href="https://stoaflow.com.br/import?path=subjects/system-design/decks/localidade-e-hierarquia-de-memoria.csv"><img src="../../.github/assets/add-to-stoa.svg" alt="Add to Stoa" height="28" /></a> |
 | **Microfrontends**<br/>Independência de deploy, composição em runtime, Module Federation e o custo operacional que vem junto | 15 | <a href="https://stoaflow.com.br/import?path=subjects/system-design/decks/microfrontends.csv"><img src="../../.github/assets/add-to-stoa.svg" alt="Add to Stoa" height="28" /></a> |

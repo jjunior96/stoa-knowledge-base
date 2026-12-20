@@ -39,7 +39,7 @@
     "system-design": {
       "title": "System Design",
       "description": "Distributed systems, trade-offs and the vocabulary interviews assume you already have",
-      "deckCount": 16
+      "deckCount": 17
     },
     "ux-ui-design": {
       "title": "Design UX/UI",
@@ -151,6 +151,13 @@
       "description": "Reuso de conexões com o banco, dimensionamento, leak, timeouts, PgBouncer e as armadilhas de pool com réplicas e serverless",
       "subject": "system-design",
       "slug": "connection-pool",
+      "cardCount": 15
+    },
+    "subjects/system-design/decks/database-fundamentals.csv": {
+      "title": "Fundamentos de Banco de Dados",
+      "description": "O que um banco resolve que um arquivo não resolve: concorrência, falhas, índices e constraints",
+      "subject": "system-design",
+      "slug": "database-fundamentals",
       "cardCount": 15
     },
     "subjects/system-design/decks/event-loop-e-ssr.csv": {

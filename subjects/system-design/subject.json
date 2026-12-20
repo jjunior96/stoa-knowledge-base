@@ -65,6 +65,10 @@
     "sli-slo-sla": {
       "title": "SLI, SLO e SLA",
       "description": "Indicador, meta e contrato de nível de serviço, error budget e as pegadinhas clássicas de entrevista sobre confiabilidade"
+    },
+    "database-fundamentals": {
+      "title": "Fundamentos de Banco de Dados",
+      "description": "O que um banco resolve que um arquivo não resolve: concorrência, falhas, índices e constraints"
     }
   }
 }
